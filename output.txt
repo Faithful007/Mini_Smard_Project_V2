@@ -1,0 +1,191 @@
+
+===== 01_collect_smard.py =====
+load_mwh                     filter 410   69553 hours, 1 empty  (3 s)
+residual_load_mwh            filter 4359  69553 hours, 1 empty  (1 s)
+solar_mwh                    filter 4068  69553 hours, 1 empty  (1 s)
+wind_onshore_mwh             filter 4067  69553 hours, 1 empty  (1 s)
+wind_offshore_mwh            filter 1225  69553 hours, 1 empty  (1 s)
+biomass_mwh                  filter 4066  69553 hours, 1 empty  (1 s)
+hydro_mwh                    filter 1226  69553 hours, 1 empty  (1 s)
+lignite_mwh                  filter 1223  69553 hours, 1 empty  (1 s)
+hard_coal_mwh                filter 4069  69553 hours, 1 empty  (1 s)
+gas_mwh                      filter 4071  69553 hours, 1 empty  (1 s)
+nuclear_mwh                  filter 1224  44663 hours, 132 empty  (1 s)
+pumped_storage_gen_mwh       filter 4070  69553 hours, 1 empty  (1 s)
+load_forecast_mwh            filter 411   69553 hours, 24 empty  (1 s)
+solar_forecast_mwh           filter 125   69553 hours, 0 empty  (1 s)
+wind_onshore_forecast_mwh    filter 123   69553 hours, 0 empty  (1 s)
+wind_offshore_forecast_mwh   filter 3791  69553 hours, 0 empty  (1 s)
+price_eur_mwh                filter 4169  69553 hours, 24 empty  (1 s)
+
+Saved data/smard_hourly_raw.csv: 69,553 hours x 17 series, 2019-01-01 to 2026-12-08
+
+===== 02_clean.py =====
+{
+  "first_hour_utc": "2019-01-01 00:00:00+00:00",
+  "last_hour_utc": "2026-12-07 23:00:00+00:00",
+  "hours": 69552,
+  "series": 17,
+  "duplicate_timestamps_dropped": 0,
+  "energy_balance": {
+    "hours_compared": 68748,
+    "mean_abs_diff_mwh": 6.211015520451886,
+    "p99_abs_diff_mwh": 0.010000000005675247,
+    "share_within_1_mwh": 0.9969890033164601
+  },
+  "load_spikes_flagged": 1600
+}
+                    series  hours  missing_raw  impossible_values  filled_short_gaps  left_missing_long_gaps  longest_gap_h      min    median      max
+                  load_mwh  69552            0                  0                  0                       0              0 30902.75 54465.065 81319.50
+         residual_load_mwh  69552            0                954                150                     804             17    16.03 34091.875 74638.75
+                 solar_mwh  69552            0                  0                  0                       0              0     0.00   217.145 57671.50
+          wind_onshore_mwh  69552            0                  0                  0                       0              0    46.50  9286.750 48499.50
+         wind_offshore_mwh  69552            0                  0                  0                       0              0     0.00  2688.000  9021.73
+               biomass_mwh  69552            0                  0                  0                       0              0  2553.62  4307.250  5271.25
+                 hydro_mwh  69552            0                  0                  0                       0              0   714.12  1659.000  3082.00
+               lignite_mwh  69552            0                  0                  0                       0              0  1357.37 10061.625 17511.75
+             hard_coal_mwh  69552            0                  0                  0                       0              0   135.19  3797.560 16716.75
+                   gas_mwh  69552            0                  0                  0                       0              0  1009.68  5910.000 20573.93
+               nuclear_mwh  69552        25021                  0                  0                       0              0     0.00  2867.250  9524.00
+    pumped_storage_gen_mwh  69552            0                  0                  0                       0              0     0.00   519.750  7957.00
+         load_forecast_mwh  69552           24                  0                  0                      24             24 30544.75 53960.375 77585.75
+        solar_forecast_mwh  69552            0                  0                  0                       0              0     0.00   263.195 57895.89
+ wind_onshore_forecast_mwh  69552            0                  0                  0                       0              0   161.25  9174.405 48121.59
+wind_offshore_forecast_mwh  69552            0                  0                  0                       0              0    13.00  2716.250  7518.42
+             price_eur_mwh  69552           24                  0                  0                      24             24  -500.00    80.210   936.87
+
+===== 03_eda.py =====
+{
+  "period": [
+    "2019-01-01",
+    "2026-12-07"
+  ],
+  "load_mean_gw_by_year": {
+    "2019": 56.78,
+    "2020": 55.25,
+    "2021": 57.6,
+    "2022": 55.06,
+    "2023": 52.33,
+    "2024": 53.0,
+    "2025": 53.18,
+    "2026": 53.63
+  },
+  "solar_mean_gw_first_year": 4.76,
+  "solar_mean_gw_last_full_year": 8.42,
+  "load_acf": {
+    "24h": 0.8,
+    "48h": 0.6,
+    "168h": 0.911,
+    "336h": 0.87,
+    "84h": -0.189
+  },
+  "load_weekday_mean_gw": 57.71,
+  "load_saturday_vs_weekday_pct": -14.5,
+  "load_sunday_holiday_vs_weekday_pct": -20.1,
+  "load_month_max_over_min": 1.208,
+  "solar_hours_observed": 69528,
+  "solar_hours_above_ceiling": 23586,
+  "solar_pct_above_ceiling": 33.923,
+  "solar_night_hours": 32351,
+  "solar_night_hours_with_generation_over_1mwh": 19844,
+  "solar_cap_first_gw": 50.2,
+  "solar_cap_last_gw": 93.8,
+  "solar_kday_acf": {
+    "lag1": 0.635,
+    "lag2": 0.423,
+    "lag3": 0.301,
+    "lag4": 0.244,
+    "lag5": 0.206,
+    "lag6": 0.172,
+    "lag7": 0.166
+  },
+  "solar_kday_mean": 0.602,
+  "solar_kday_sd": 0.226,
+  "netload_summer_midday_first_gw": 41.2,
+  "netload_summer_midday_last_gw": 11.7,
+  "netload_years": [
+    2019,
+    2026
+  ],
+  "tso_load_error_gw": {
+    "mean": -0.508,
+    "sd": 2.592,
+    "p05": -4.664,
+    "p95": 3.865,
+    "excess_kurtosis": 0.33,
+    "skew": 0.12
+  }
+}
+
+===== 04_features.py =====
+load {'train': (2153, '2019-01-16', '2024-12-07'), 'calib': (365, '2024-12-08', '2025-12-07'), 'test': (365, '2025-12-08', '2026-12-07')}
+solar {'train': (2153, '2019-01-16', '2024-12-07'), 'calib': (365, '2024-12-08', '2025-12-07'), 'test': (365, '2025-12-08', '2026-12-07')}
+features: load (69528, 29), solar (69528, 13)
+solar hours above the physical ceiling: 23586 of 69528 (33.923 %)
+
+===== 05_models.py =====
+load: ridge 0 s, gbm 8 s
+  load nn seed 0: 42 epochs, validation pinball 0.04477, 18 s
+  load nn seed 1: 47 epochs, validation pinball 0.04452, 21 s
+solar: gbm 5 s
+  solar nn seed 0: 33 epochs, validation pinball 0.01161, 15 s
+  solar nn seed 1: 45 epochs, validation pinball 0.01165, 20 s
+  solar nn_phys seed 0: 30 epochs, validation pinball 0.01124, 14 s
+  solar nn_phys seed 1: 34 epochs, validation pinball 0.01126, 17 s
+saved data\predictions.pkl
+
+===== 06_evaluate.py =====
+
+LOAD - test year, 365 days
+                   Model  MAE (GW)  RMSE (GW)  Bias (GW)  MAPE (%)  Skill (%)
+            GRU network     1.697      2.193     -0.175     3.179     40.611
+      Gradient boosting     1.743      2.287      0.096     3.286     38.997
+       Ridge regression     1.787      2.301     -0.501     3.341     37.474
+Operator forecast (TSO)     2.146      2.759      0.091     4.023     24.916
+         Seasonal naive     2.858      4.082     -0.070     5.367      0.000 
+             Model  Pinball (GW)  Raw coverage (%)  Raw width (GW)  Calibrated coverage (%)  Calibrated width (GW)
+      GRU network         0.541            79.053           5.373                   86.142                  6.349
+Gradient boosting         0.582            73.116           5.064                   86.975                  6.984
+
+SOLAR - test year, 365 days
+                            Model  MAE (GW)  RMSE (GW)  Bias (GW)  MAE (% of capacity)  Skill (%)
+         Operator forecast (TSO)     0.672      1.317     -0.115                0.874     73.372
+GRU network, physics-constrained     2.010      4.122     -0.354                2.616     20.312
+                     GRU network     2.048      4.098     -0.169                2.665     18.827
+          Recent clear-sky index     2.503      4.950     -0.015                3.257      0.786
+               Persistence (D-2)     2.523      5.260     -0.001                3.283      0.000
+               Gradient boosting     2.574      5.230     -1.751                3.350     -2.022 
+                            Model  Pinball (GW)  Raw coverage (%)  Raw width (GW)  Calibrated coverage (%)  Calibrated width (GW)
+GRU network, physics-constrained         0.627            56.347           7.400                   58.025                  7.582
+                     GRU network         0.654            90.445           7.525                   88.425                  7.701
+               Gradient boosting         0.935            79.475          10.886                   77.135                 12.223
+load: MAE(nn) - MAE(naive) = -1.160 GW, 95 % CI [-1.405, -0.948], 365 days
+load: MAE(nn) - MAE(tso) = -0.448 GW, 95 % CI [-0.554, -0.338], 365 days
+solar: MAE(nn_phys) - MAE(persist) = -0.512 GW, 95 % CI [-0.669, -0.351], 365 days
+solar: MAE(nn_phys) - MAE(tso) = 1.339 GW, 95 % CI [1.184, 1.509], 365 days
+solar: MAE(nn_phys) - MAE(nn) = -0.037 GW, 95 % CI [-0.093, 0.014]
+
+SOLAR - physical consistency (test year; share of hours; lower quantile for 'negative', upper quantile
+for the other columns, point forecast where a model has no quantiles; 'above ceiling' counts daylight hours)
+                            Model  Negative (%)  Generation at night (%)  Above ceiling (%)  Largest violation (GW)
+               Persistence (D-2)         0.000                   71.519              0.021                   0.331
+          Recent clear-sky index         0.000                    0.000              0.000                   0.000
+         Operator forecast (TSO)         0.000                    8.515              0.021                   0.295
+               Gradient boosting        16.678                   85.001              0.043                   0.569
+                     GRU network        49.429                   99.388              8.988                   3.898
+GRU network, physics-constrained         0.000                    0.000              0.000                   0.000 
+observed hours above ceiling: 33.653 %
+
+===== 07_optimise.py =====
+storage example: 365 test days, fleet 5 GW / 20 GWh
+ Forecast given to the scheduler  Mean peak reduction (GW)  Share of perfect foresight (%)  Days with a higher peak (%)
+              Perfect foresight                     4.796                         100.000                        0.000
+            Reference forecasts                     3.023                          63.021                        4.110
+             Operator forecasts                     3.613                          75.322                        0.000
+   This project, point forecast                     3.162                          65.931                        3.288
+    This project, two scenarios                     3.502                          73.008                        0.548
+point - reference: 0.140 GW, 95 % CI [0.048, 0.233]
+point - tso: -0.450 GW, 95 % CI [-0.575, -0.331]
+stochastic - point: 0.339 GW, 95 % CI [0.250, 0.431]
+
+Done. Figures: outputs/figures   Tables and numbers: outputs/tables

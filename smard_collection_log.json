@@ -1,0 +1,144 @@
+{
+  "source": "Bundesnetzagentur | SMARD.de (CC BY 4.0)",
+  "collected_at_utc": "2026-12-08T00:54:23+00:00",
+  "start_utc": "2019-01-01 00:00:00+00:00",
+  "end_utc": "2026-12-08 00:00:00+00:00",
+  "series": {
+    "load_mwh": {
+      "filter": 410,
+      "region": "DE",
+      "files_requested": 415,
+      "files_missing": 0,
+      "rows": 69553,
+      "missing_values": 1
+    },
+    "residual_load_mwh": {
+      "filter": 4359,
+      "region": "DE",
+      "files_requested": 415,
+      "files_missing": 0,
+      "rows": 69553,
+      "missing_values": 1
+    },
+    "solar_mwh": {
+      "filter": 4068,
+      "region": "DE",
+      "files_requested": 415,
+      "files_missing": 0,
+      "rows": 69553,
+      "missing_values": 1
+    },
+    "wind_onshore_mwh": {
+      "filter": 4067,
+      "region": "DE",
+      "files_requested": 415,
+      "files_missing": 0,
+      "rows": 69553,
+      "missing_values": 1
+    },
+    "wind_offshore_mwh": {
+      "filter": 1225,
+      "region": "DE",
+      "files_requested": 415,
+      "files_missing": 0,
+      "rows": 69553,
+      "missing_values": 1
+    },
+    "biomass_mwh": {
+      "filter": 4066,
+      "region": "DE",
+      "files_requested": 415,
+      "files_missing": 0,
+      "rows": 69553,
+      "missing_values": 1
+    },
+    "hydro_mwh": {
+      "filter": 1226,
+      "region": "DE",
+      "files_requested": 415,
+      "files_missing": 0,
+      "rows": 69553,
+      "missing_values": 1
+    },
+    "lignite_mwh": {
+      "filter": 1223,
+      "region": "DE",
+      "files_requested": 415,
+      "files_missing": 0,
+      "rows": 69553,
+      "missing_values": 1
+    },
+    "hard_coal_mwh": {
+      "filter": 4069,
+      "region": "DE",
+      "files_requested": 415,
+      "files_missing": 0,
+      "rows": 69553,
+      "missing_values": 1
+    },
+    "gas_mwh": {
+      "filter": 4071,
+      "region": "DE",
+      "files_requested": 415,
+      "files_missing": 0,
+      "rows": 69553,
+      "missing_values": 1
+    },
+    "nuclear_mwh": {
+      "filter": 1224,
+      "region": "DE",
+      "files_requested": 266,
+      "files_missing": 0,
+      "rows": 44663,
+      "missing_values": 132
+    },
+    "pumped_storage_gen_mwh": {
+      "filter": 4070,
+      "region": "DE",
+      "files_requested": 415,
+      "files_missing": 0,
+      "rows": 69553,
+      "missing_values": 1
+    },
+    "load_forecast_mwh": {
+      "filter": 411,
+      "region": "DE",
+      "files_requested": 415,
+      "files_missing": 0,
+      "rows": 69553,
+      "missing_values": 24
+    },
+    "solar_forecast_mwh": {
+      "filter": 125,
+      "region": "DE",
+      "files_requested": 415,
+      "files_missing": 0,
+      "rows": 69553,
+      "missing_values": 0
+    },
+    "wind_onshore_forecast_mwh": {
+      "filter": 123,
+      "region": "DE",
+      "files_requested": 415,
+      "files_missing": 0,
+      "rows": 69553,
+      "missing_values": 0
+    },
+    "wind_offshore_forecast_mwh": {
+      "filter": 3791,
+      "region": "DE",
+      "files_requested": 415,
+      "files_missing": 0,
+      "rows": 69553,
+      "missing_values": 0
+    },
+    "price_eur_mwh": {
+      "filter": 4169,
+      "region": "DE-LU",
+      "files_requested": 415,
+      "files_missing": 0,
+      "rows": 69553,
+      "missing_values": 24
+    }
+  }
+}
